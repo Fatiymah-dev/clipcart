@@ -19,14 +19,14 @@ default: &default
 
 development:
   <<: *default
-  database: video_platform_development
+  database: clipcart_development
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: video_platform_test
+  database: clipcart_test
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -51,18 +51,18 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: video_platform_production
-    username: video_platform
+    database: clipcart_production
+    username: clipcart
     password: <%= ENV["VIDEO_PLATFORM_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production
-    database: video_platform_production_cache
+    database: clipcart_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: video_platform_production_queue
+    database: clipcart_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: video_platform_production_cable
+    database: clipcart_production_cable
     migrations_paths: db/cable_migrate
